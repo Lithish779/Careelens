@@ -1,0 +1,2175 @@
+/* ==========================================================================
+   Candidate Dashboard.css — Modern Animated UI Inspired by Reference Image
+   ========================================================================== */
+
+@keyframes candFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes candFloatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.cand-dash-container {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  animation: candFadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Top Header Bar ──────────────────────────────────────────────────────── */
+
+.cand-dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 4px;
+}
+
+.cand-header-user,
+.cand-header-user-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.cand-header-user-link:hover {
+  transform: translateY(-2px);
+}
+
+.cand-header-user-link:hover .cand-greeting-title {
+  color: #016BFB;
+}
+
+.cand-greeting-edit-pill {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #016BFB;
+  background: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  padding: 2px 8px;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+
+.cand-header-user-link:hover .cand-greeting-edit-pill {
+  background: #016BFB;
+  color: #FFFFFF;
+}
+
+.cand-avatar-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #016BFB 0%, #38BDF8 100%);
+  color: #FFFFFF;
+  font-size: 1.125rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(1, 107, 251, 0.28);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.cand-greeting-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-text-primary, #0F172A);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.cand-greeting-sub {
+  margin: 3px 0 0;
+  font-size: 0.84375rem;
+  color: var(--color-text-muted, #64748B);
+}
+
+.cand-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cand-search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 280px;
+}
+
+/* ── Search Suggestions Dropdown ── */
+.cand-search-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 380px;
+  max-width: 90vw;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.15), 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  z-index: 1050;
+  animation: candSuggSlideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes candSuggSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cand-sugg-section {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.cand-sugg-section:last-of-type {
+  border-bottom: none;
+}
+
+.cand-sugg-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.cand-sugg-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cand-sugg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cand-sugg-pill:hover {
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #0284c7;
+  transform: translateY(-1px);
+}
+
+.cand-sugg-sublist {
+  margin-top: 10px;
+}
+
+.cand-sugg-job-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.cand-sugg-job-item:hover {
+  background: #f8fafc;
+}
+
+.cand-sugg-job-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cand-sugg-job-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cand-sugg-job-meta {
+  font-size: 0.74rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cand-sugg-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #2563eb;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cand-sugg-company-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #1e293b;
+  transition: background 0.14s ease;
+}
+
+.cand-sugg-company-item:hover {
+  background: #f8fafc;
+  color: #016bfb;
+}
+
+.cand-sugg-icon {
+  color: #64748b;
+}
+
+.cand-sugg-empty {
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.cand-sugg-empty-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  margin: 0 0 4px;
+}
+
+.cand-sugg-empty-sub {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.cand-sugg-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.8rem;
+  color: #016bfb;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.cand-sugg-footer:hover {
+  background: #eff6ff;
+}
+
+/* Dark Mode support */
+[data-theme="dark"] .cand-search-suggestions {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .cand-sugg-section {
+  border-color: #334155;
+}
+
+[data-theme="dark"] .cand-sugg-header {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .cand-sugg-pill {
+  background: #334155;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .cand-sugg-pill:hover {
+  background: #0369a1;
+  border-color: #38bdf8;
+  color: #f0f9ff;
+}
+
+[data-theme="dark"] .cand-sugg-job-item:hover,
+[data-theme="dark"] .cand-sugg-company-item:hover {
+  background: #334155;
+}
+
+[data-theme="dark"] .cand-sugg-job-title {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .cand-sugg-job-meta {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .cand-sugg-badge {
+  background: rgba(37, 99, 235, 0.2);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .cand-sugg-company-item {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .cand-sugg-empty-title {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .cand-sugg-empty-sub {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .cand-sugg-footer {
+  background: #0f172a;
+  border-color: #334155;
+  color: #38bdf8;
+}
+
+[data-theme="dark"] .cand-sugg-footer:hover {
+  background: #1e293b;
+}
+
+.cand-search-icon {
+  position: absolute;
+  left: 14px;
+  color: #94A3B8;
+  pointer-events: none;
+}
+
+.cand-search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 16px 0 40px;
+  border-radius: 999px;
+  background: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #E2E8F0);
+  font-family: inherit;
+  font-size: 0.84375rem;
+  color: var(--color-text-primary, #0F172A);
+  outline: none;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cand-search-input:focus {
+  border-color: #016BFB;
+  box-shadow: 0 0 0 3px rgba(1, 107, 251, 0.14);
+}
+
+.cand-notif-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #E2E8F0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748B;
+  text-decoration: none;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.cand-notif-btn:hover {
+  background: #F8FAFC;
+  transform: scale(1.05);
+  color: #0F172A;
+}
+
+.cand-notif-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+}
+
+/* ── Error Banner ────────────────────────────────────────────────────────── */
+
+.cand-error-banner {
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+  font-size: 0.875rem;
+}
+
+/* ── Workspace 2-Column Grid ─────────────────────────────────────────────── */
+
+.cand-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.cand-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.cand-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* ── Top 3 Cards Row ─────────────────────────────────────────────────────── */
+
+.cand-top-cards-row {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 195px;
+  gap: 16px;
+}
+
+/* 1. Feature Spotlight Card */
+.cand-spotlight-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border, #E2E8F0);
+  border-radius: 18px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cand-spotlight-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -4px rgba(15, 23, 42, 0.1);
+}
+
+.cand-spotlight-pill {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #EFF6FF;
+  color: #0284C7;
+  border: 1px solid #DBEAFE;
+  margin-bottom: 6px;
+}
+
+.cand-spotlight-illu {
+  width: 100%;
+  animation: candFloatSlow 5s ease-in-out infinite;
+}
+
+.cand-spotlight-meta {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.cand-stars-row {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.cand-spotlight-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.25;
+}
+
+.cand-spotlight-desc {
+  margin: 2px 0 10px;
+  font-size: 0.75rem;
+  color: #64748B;
+}
+
+.cand-spotlight-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 34px;
+  border-radius: 999px;
+  background: #016BFB;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.cand-spotlight-btn:hover,
+.cand-spotlight-btn:focus {
+  background: #0058D4;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(1, 107, 251, 0.35);
+  transform: translateY(-1px);
+}
+
+/* 2. Center Overviews Bar Chart Card */
+.cand-overview-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border, #E2E8F0);
+  border-radius: 18px;
+  padding: 20px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.05);
+}
+
+.cand-overview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.cand-overview-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+
+.cand-overview-sub {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: #64748B;
+}
+
+.cand-overview-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFF7ED;
+  color: #EA580C;
+  font-size: 0.71875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cand-overview-chart {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Tooltip */
+.candidate-dash-tooltip {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+}
+
+.candidate-dash-tooltip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.candidate-dash-tooltip-label {
+  color: #64748B;
+}
+
+.candidate-dash-tooltip-val {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+/* 3. Right Score Highlight Card */
+.cand-performer-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border, #E2E8F0);
+  border-radius: 18px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.cand-performer-card:hover {
+  transform: translateY(-3px);
+}
+
+.cand-performer-badge {
+  margin-bottom: 8px;
+}
+
+.cand-performer-name {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.25;
+}
+
+.cand-performer-role {
+  font-size: 0.71875rem;
+  color: #64748B;
+  margin-bottom: 12px;
+}
+
+.cand-dual-stats {
+  display: flex;
+  width: 100%;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 8px 6px;
+  margin-bottom: 12px;
+  gap: 4px;
+}
+
+.cand-dual-stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cand-dual-stat-item:first-child {
+  border-right: 1px solid #E2E8F0;
+}
+
+.cand-dual-stat-item strong {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.15;
+}
+
+.cand-dual-stat-item span {
+  font-size: 0.65625rem;
+  color: #64748B;
+  margin-top: 2px;
+}
+
+.cand-performer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 34px;
+  border-radius: 999px;
+  background: #016BFB;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+
+.cand-performer-btn:hover,
+.cand-performer-btn:focus {
+  background: #0256CA;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(1, 107, 251, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ── Lower Section: Recommended Jobs ─────────────────────────────────────── */
+
+.cand-jobs-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border, #E2E8F0);
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.05);
+}
+
+.cand-panel-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.cand-panel-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.cand-panel-sub {
+  margin: 2px 0 0;
+  font-size: 0.78125rem;
+  color: #64748B;
+}
+
+.cand-see-all {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #016BFB;
+  text-decoration: none;
+}
+
+.cand-see-all:hover {
+  text-decoration: underline;
+}
+
+.cand-job-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Best-Fit Core Panel & Cards ─────────────────────────────────────────── */
+
+.cand-core-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.65625rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, rgba(1, 107, 251, 0.12) 0%, rgba(56, 189, 248, 0.14) 100%);
+  color: #016BFB;
+  border: 1px solid rgba(1, 107, 251, 0.28);
+}
+
+.cand-bf-card {
+  background: var(--color-surface, #FFFFFF);
+  border: 1px solid var(--color-border, #E2E8F0);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.cand-bf-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(1, 107, 251, 0.4);
+  box-shadow: 0 6px 18px rgba(1, 107, 251, 0.08);
+}
+
+.cand-bf-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cand-bf-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.cand-bf-card__title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cand-bf-job-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-primary, #0F172A);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.cand-bf-job-title:hover {
+  color: #016BFB;
+}
+
+.cand-bf-score-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.71875rem;
+  font-weight: 700;
+}
+
+.cand-bf-score--exceptional {
+  background: #ECFDF5;
+  color: #059669;
+  border: 1px solid #A7F3D0;
+}
+
+.cand-bf-score--strong {
+  background: #EFF6FF;
+  color: #0284C7;
+  border: 1px solid #BFDBFE;
+}
+
+.cand-bf-score--moderate {
+  background: #F5F3FF;
+  color: #7C3AED;
+  border: 1px solid #DDD6FE;
+}
+
+.cand-bf-score--potential {
+  background: #FFFBEB;
+  color: #D97706;
+  border: 1px solid #FDE68A;
+}
+
+.cand-bf-score-num {
+  font-weight: 800;
+}
+
+.cand-bf-score-lbl {
+  font-size: 0.6875rem;
+  opacity: 0.9;
+}
+
+.cand-bf-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: var(--color-text-muted, #64748B);
+}
+
+.cand-bf-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cand-bf-meta-bullet {
+  color: #CBD5E1;
+}
+
+.cand-bf-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cand-bf-btn-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid var(--color-border, #E2E8F0);
+  color: var(--color-text-muted, #64748B);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cand-bf-btn-save:hover {
+  background: var(--color-surface-hover, #F8FAFC);
+  color: var(--color-text-primary, #0F172A);
+  border-color: #CBD5E1;
+}
+
+.cand-bf-btn-save--saved {
+  background: #EFF6FF;
+  border-color: #BFDBFE;
+  color: #016BFB;
+}
+
+.cand-bf-btn-apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #016BFB;
+  border: 1px solid transparent;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cand-bf-btn-apply:hover:not(:disabled) {
+  background: #0058D4;
+}
+
+.cand-bf-btn-apply:disabled {
+  background: #E2E8F0;
+  color: #94A3B8;
+  cursor: not-allowed;
+}
+
+.cand-bf-explanation {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(1, 107, 251, 0.04);
+  border: 1px solid rgba(1, 107, 251, 0.12);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.cand-bf-exp-icon {
+  color: #016BFB;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cand-bf-explanation p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary, #334155);
+}
+
+.cand-bf-skills-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cand-bf-skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.cand-bf-skill-pill--match {
+  background: #ECFDF5;
+  color: #059669;
+  border: 1px solid #A7F3D0;
+}
+
+.cand-bf-skill-pill--missing {
+  background: #FFFBEB;
+  color: #B45309;
+  border: 1px solid #FDE68A;
+}
+
+.cand-bf-more-link {
+  margin-left: auto;
+  font-size: 0.71875rem;
+  font-weight: 700;
+  color: #016BFB;
+  text-decoration: none;
+}
+
+.cand-bf-more-link:hover {
+  text-decoration: underline;
+}
+
+/* Dark mode overrides for Best-Fit cards */
+[data-theme="dark"] .cand-bf-card {
+  background: rgba(13, 21, 48, 0.88) !important;
+  border-color: rgba(99, 142, 203, 0.32) !important;
+}
+
+[data-theme="dark"] .cand-bf-card:hover {
+  border-color: rgba(147, 197, 253, 0.6) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(1, 107, 251, 0.25) !important;
+}
+
+[data-theme="dark"] .cand-bf-job-title {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .cand-bf-explanation {
+  background: rgba(1, 107, 251, 0.12) !important;
+  border-color: rgba(1, 107, 251, 0.3) !important;
+}
+
+[data-theme="dark"] .cand-bf-explanation p {
+  color: #E2E8F0 !important;
+}
+
+[data-theme="dark"] .cand-bf-score--exceptional {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #34D399 !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
+}
+
+[data-theme="dark"] .cand-bf-score--strong {
+  background: rgba(1, 107, 251, 0.2) !important;
+  color: #60A5FA !important;
+  border-color: rgba(1, 107, 251, 0.4) !important;
+}
+
+[data-theme="dark"] .cand-bf-score--moderate {
+  background: rgba(139, 92, 246, 0.2) !important;
+  color: #C084FC !important;
+  border-color: rgba(139, 92, 246, 0.4) !important;
+}
+
+[data-theme="dark"] .cand-bf-score--potential {
+  background: rgba(245, 158, 11, 0.2) !important;
+  color: #FBBF24 !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+
+[data-theme="dark"] .cand-bf-skill-pill--match {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #6EE7B7 !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+}
+
+[data-theme="dark"] .cand-bf-skill-pill--missing {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #FCD34D !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+
+.cand-empty-box {
+  padding: 28px 16px;
+  text-align: center;
+  color: #64748B;
+  font-size: 0.84375rem;
+}
+
+/* ── RIGHT COLUMN: Scenic Banner & "On Process" ──────────────────────────── */
+
+.cand-banner-card {
+  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.18);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s ease;
+}
+
+.cand-banner-card:hover {
+  transform: translateY(-2px);
+}
+
+.cand-process-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border, #E2E8F0);
+  border-radius: 18px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.05);
+}
+
+.cand-process-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cand-process-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.cand-process-date {
+  font-size: 0.75rem;
+  color: #64748B;
+  display: block;
+  margin-top: 2px;
+}
+
+.cand-process-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 0.71875rem;
+  font-weight: 700;
+}
+
+.cand-process-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cand-process-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-left: 4px solid #016BFB;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cand-process-item:hover {
+  transform: translateX(3px);
+  background: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+}
+
+.cand-process-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cand-process-job {
+  font-size: 0.84375rem;
+  font-weight: 700;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cand-process-co {
+  font-size: 0.71875rem;
+  color: #64748B;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cand-process-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cand-status-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #0F172A;
+  white-space: nowrap;
+}
+
+.cand-arrow-icon {
+  color: #94A3B8;
+  transition: transform 0.15s ease;
+}
+
+.cand-process-item:hover .cand-arrow-icon {
+  transform: translate(2px, -2px);
+  color: #016BFB;
+}
+
+.cand-empty-process {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+  text-align: center;
+  gap: 8px;
+  color: #64748B;
+  font-size: 0.8125rem;
+}
+
+.cand-explore-link {
+  font-size: 0.78125rem;
+  font-weight: 700;
+  color: #016BFB;
+  text-decoration: none;
+}
+
+/* Interview schedule card inside right column */
+.cand-interviews-box {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.cand-interviews-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #166534;
+  margin-bottom: 8px;
+}
+
+.cand-interview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cand-interview-row strong {
+  display: block;
+  font-size: 0.8125rem;
+  color: #14532D;
+}
+
+.cand-interview-row small {
+  display: block;
+  font-size: 0.6875rem;
+  color: #16A34A;
+}
+
+.cand-time-chip {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  background: #FFFFFF;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #15803D;
+  border: 1px solid #86EFAC;
+  white-space: nowrap;
+}
+
+.cand-process-foot {
+  border-top: 1px solid #F1F5F9;
+  padding-top: 12px;
+}
+
+.cand-view-all-apps {
+  font-size: 0.78125rem;
+  font-weight: 700;
+  color: #016BFB;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cand-view-all-apps:hover {
+  text-decoration: underline;
+}
+
+/* ── Responsive Breakpoints ──────────────────────────────────────────────── */
+
+@media (max-width: 1280px) {
+  .cand-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cand-top-cards-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .cand-top-cards-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cand-search-bar {
+    width: 100%;
+  }
+
+  .cand-dash-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cand-header-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ── Reduced Motion Accessibility ────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .cand-dash-container,
+  .cand-spotlight-illu,
+  .cand-avatar-circle,
+  .cand-spotlight-card,
+  .cand-performer-card,
+  .cand-process-item {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+[data-theme="dark"] .cand-greeting-edit-pill {
+  background: rgba(1, 107, 251, 0.2);
+  border-color: rgba(99, 142, 203, 0.35);
+  color: #93C5FD;
+}
+
+[data-theme="dark"] .cand-header-user-link:hover .cand-greeting-edit-pill {
+  background: #016BFB;
+  color: #FFFFFF;
+}
+
+
+
+/* ── AI Resume & Usage Card (Priority 4) ─────────────────────────────────── */
+.cand-ai-usage-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.05);
+  transition: all 0.2s ease;
+}
+
+.cand-ai-card-premium {
+  border-color: #818CF8;
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.03) 0%, #FFFFFF 100%);
+  box-shadow: 0 4px 16px -2px rgba(99, 102, 241, 0.12);
+}
+
+.cand-ai-usage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cand-tier-badge-premium {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.12);
+  color: #D97706;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.cand-tier-badge-free {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.cand-btn-upgrade-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #6366F1;
+  background: rgba(99, 102, 241, 0.06);
+  color: #6366F1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cand-btn-upgrade-pill:hover {
+  background: #6366F1;
+  color: #FFFFFF;
+}
+
+.cand-ai-meter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cand-ai-meter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+}
+
+.cand-ai-meter-label {
+  color: #64748B;
+  font-weight: 500;
+}
+
+.cand-ai-meter-nums {
+  color: #0F172A;
+  font-weight: 700;
+}
+
+.cand-ai-meter-track {
+  width: 100%;
+  height: 6px;
+  background: #F1F5F9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cand-ai-meter-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #6366F1 0%, #A855F7 100%);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.cand-ai-meter-sub {
+  font-size: 0.71875rem;
+  color: #10B981;
+  font-weight: 600;
+}
+
+.cand-ai-quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.cand-ai-link-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.cand-ai-link-item:hover {
+  background: rgba(99, 102, 241, 0.08);
+  color: #4F46E5;
+}
+
+.cand-link-arrow {
+  margin-left: auto;
+  opacity: 0.6;
+}
+
+[data-theme="dark"] .cand-ai-usage-card {
+  background: #0F172A;
+  border-color: #1E293B;
+}
+
+[data-theme="dark"] .cand-ai-card-premium {
+  border-color: #6366F1;
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.08) 0%, #0F172A 100%);
+}
+
+[data-theme="dark"] .cand-ai-meter-track {
+  background: #1E293B;
+}
+
+[data-theme="dark"] .cand-ai-meter-nums {
+  color: #F8FAFC;
+}
+
+[data-theme="dark"] .cand-ai-quick-links {
+  border-color: #1E293B;
+}
+
+[data-theme="dark"] .cand-ai-link-item {
+  background: #1E293B;
+  color: #E2E8F0;
+}
+
+[data-theme="dark"] .cand-ai-link-item:hover {
+  background: #334155;
+  color: #818CF8;
+}
+
+/* ── BYOK Google Gemini AI Card ────────────────────────────────────────── */
+.cand-gemini-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.05);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cand-gemini-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366F1, #8B5CF6, #EC4899);
+}
+
+.cand-gemini-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cand-gemini-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cand-gemini-icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6366F1;
+  flex-shrink: 0;
+}
+
+.cand-gemini-title {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.2;
+}
+
+.cand-gemini-subtitle {
+  font-size: 0.71875rem;
+  color: #64748B;
+  display: block;
+}
+
+.cand-gemini-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.cand-gemini-badge.badge-connected {
+  background: #ECFDF5;
+  color: #059669;
+  border: 1px solid #A7F3D0;
+}
+
+.cand-gemini-badge.badge-heuristic {
+  background: #F1F5F9;
+  color: #64748B;
+  border: 1px solid #E2E8F0;
+}
+
+.cand-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cand-gemini-badge.badge-connected .cand-status-dot {
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.7; }
+}
+
+.cand-gemini-desc {
+  font-size: 0.78125rem;
+  line-height: 1.4;
+  color: #64748B;
+  margin: 0;
+}
+
+.cand-gemini-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.cand-gemini-notice.notice-success {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.cand-gemini-notice.notice-error {
+  background: #FEF2F2;
+  color: #991B1B;
+  border: 1px solid #FECACA;
+}
+
+.cand-gemini-notice.notice-info {
+  background: #F0F9FF;
+  color: #0369A1;
+  border: 1px solid #BAE6FD;
+}
+
+.cand-gemini-active-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+
+.cand-gemini-active-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.cand-gemini-masked-key {
+  font-family: monospace;
+  font-size: 0.75rem;
+}
+
+.cand-gemini-model-tag {
+  background: #EEF2FF;
+  color: #4F46E5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.65625rem;
+  font-weight: 700;
+}
+
+.cand-gemini-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cand-btn-gemini-ghost {
+  background: transparent;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cand-btn-gemini-ghost:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+.cand-btn-gemini-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid #FCA5A5;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #DC2626;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cand-btn-gemini-danger:hover {
+  background: #FEF2F2;
+}
+
+.cand-gemini-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cand-gemini-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cand-gemini-input-icon {
+  position: absolute;
+  left: 10px;
+  color: #94A3B8;
+  pointer-events: none;
+}
+
+.cand-gemini-input {
+  width: 100%;
+  padding: 8px 36px 8px 32px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  font-size: 0.8125rem;
+  font-family: inherit;
+  color: #0F172A;
+  background: #FFFFFF;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cand-gemini-input:focus {
+  border-color: #6366F1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.cand-btn-toggle-eye {
+  position: absolute;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cand-btn-toggle-eye:hover {
+  color: #475569;
+}
+
+.cand-gemini-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cand-gemini-free-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.71875rem;
+  font-weight: 600;
+  color: #6366F1;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.cand-gemini-free-link:hover {
+  color: #4338CA;
+  text-decoration: underline;
+}
+
+.cand-gemini-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.cand-btn-gemini-cancel {
+  background: transparent;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.71875rem;
+  font-weight: 600;
+  color: #64748B;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cand-btn-gemini-cancel:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+.cand-btn-gemini-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.71875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.cand-btn-gemini-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cand-btn-gemini-submit:hover:not(:disabled) {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.cand-spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Dark mode overrides */
+[data-theme="dark"] .cand-gemini-card {
+  background: #1E293B;
+  border-color: #334155;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .cand-gemini-title {
+  color: #F8FAFC;
+}
+
+[data-theme="dark"] .cand-gemini-subtitle,
+[data-theme="dark"] .cand-gemini-desc {
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .cand-gemini-active-box {
+  background: #0F172A;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .cand-gemini-active-meta {
+  color: #E2E8F0;
+}
+
+[data-theme="dark"] .cand-gemini-input {
+  background: #0F172A;
+  border-color: #334155;
+  color: #F8FAFC;
+}
+
+[data-theme="dark"] .cand-btn-gemini-ghost {
+  border-color: #475569;
+  color: #CBD5E1;
+}
+
+[data-theme="dark"] .cand-btn-gemini-ghost:hover {
+  background: #334155;
+}
+
+[data-theme="dark"] .cand-gemini-badge.badge-heuristic {
+  background: #334155;
+  color: #CBD5E1;
+  border-color: #475569;
+}
+
+[data-theme="dark"] .cand-gemini-badge.badge-connected {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: #34D399 !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+}
+
+[data-theme="dark"] .cand-gemini-model-tag {
+  background: rgba(99, 102, 241, 0.22) !important;
+  color: #A5B4FC !important;
+  border: 1px solid rgba(99, 102, 241, 0.4) !important;
+}
+
+[data-theme="dark"] .cand-btn-gemini-danger {
+  border-color: rgba(239, 68, 68, 0.45) !important;
+  color: #F87171 !important;
+  background: rgba(239, 68, 68, 0.08) !important;
+}
+
+[data-theme="dark"] .cand-btn-gemini-danger:hover {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: #EF4444 !important;
+  color: #FCA5A5 !important;
+}
+
+[data-theme="dark"] .cand-btn-gemini-cancel {
+  border-color: #475569 !important;
+  color: #94A3B8 !important;
+  background: transparent !important;
+}
+
+[data-theme="dark"] .cand-btn-gemini-cancel:hover {
+  background: #334155 !important;
+  color: #F8FAFC !important;
+}
+
+[data-theme="dark"] .cand-gemini-notice.notice-success {
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #34D399 !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+}
+
+[data-theme="dark"] .cand-gemini-notice.notice-error {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #F87171 !important;
+  border: 1px solid rgba(239, 68, 68, 0.35) !important;
+}
+
+[data-theme="dark"] .cand-gemini-notice.notice-info {
+  background: rgba(1, 107, 251, 0.15) !important;
+  color: #38BDF8 !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+}
+
+[data-theme="dark"] .cand-gemini-free-link {
+  color: #38BDF8 !important;
+}
+
+[data-theme="dark"] .cand-gemini-free-link:hover {
+  color: #93C5FD !important;
+}
+
+/* ── "On Process" Dark Mode Overrides ────────────────────────────────────── */
+[data-theme="dark"] .cand-process-card {
+  background: rgba(13, 21, 48, 0.82) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(99, 142, 203, 0.32) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45), 0 0 1px 1px rgba(99, 142, 203, 0.15) !important;
+}
+
+[data-theme="dark"] .cand-process-title {
+  color: #F8FAFC !important;
+}
+
+[data-theme="dark"] .cand-process-date {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .cand-process-pill {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #CBD5E1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+[data-theme="dark"] .cand-process-item {
+  background: rgba(18, 30, 68, 0.72) !important;
+  border: 1px solid rgba(99, 142, 203, 0.28) !important;
+}
+
+[data-theme="dark"] .cand-process-item:hover {
+  background: rgba(25, 42, 95, 0.9) !important;
+  border-color: rgba(147, 197, 253, 0.55) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="dark"] .cand-process-job {
+  color: #F8FAFC !important;
+}
+
+[data-theme="dark"] .cand-process-co {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .cand-status-pill {
+  background: rgba(99, 142, 203, 0.25) !important;
+  border: 1px solid rgba(99, 142, 203, 0.4) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .cand-process-foot {
+  border-top-color: rgba(99, 142, 203, 0.2) !important;
+}
+
+[data-theme="dark"] .cand-view-all-apps {
+  color: #38BDF8 !important;
+}
+
+[data-theme="dark"] .cand-view-all-apps:hover {
+  color: #93C5FD !important;
+}
+
+[data-theme="dark"] .cand-empty-process p {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .cand-interviews-box {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+[data-theme="dark"] .cand-interviews-title {
+  color: #34D399 !important;
+}
+
+[data-theme="dark"] .cand-interview-row strong {
+  color: #F8FAFC !important;
+}
+
+[data-theme="dark"] .cand-interview-row small {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .cand-time-chip {
+  background: rgba(15, 23, 42, 0.8) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  color: #34D399 !important;
+}
+
+/* ── Additional Dark Mode Conflict Fixes (Candidate Dashboard) ────────────── */
+[data-theme="dark"] .cand-notif-badge {
+  border-color: #0d152e;
+}
+
+[data-theme="dark"] .cand-error-banner {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #FCA5A5;
+}
+
+[data-theme="dark"] .cand-spotlight-desc,
+[data-theme="dark"] .cand-overview-sub,
+[data-theme="dark"] .cand-panel-sub,
+[data-theme="dark"] .cand-performer-role,
+[data-theme="dark"] .cand-empty-msg,
+[data-theme="dark"] .cand-gemini-subtitle {
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .cand-performer-name {
+  color: #F8FAFC;
+}
+
+[data-theme="dark"] .candidate-dash-tooltip {
+  background: #0f172a;
+  border-color: rgba(99, 142, 203, 0.35);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .candidate-dash-tooltip-label {
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .candidate-dash-tooltip-val {
+  color: #F8FAFC;
+}
+
+[data-theme="dark"] .cand-see-all,
+[data-theme="dark"] .cand-explore-link {
+  color: #60A5FA;
+}
+
+[data-theme="dark"] .cand-see-all:hover,
+[data-theme="dark"] .cand-explore-link:hover {
+  color: #93C5FD;
+}
+
+[data-theme="dark"] .cand-tier-badge-premium strong,
+[data-theme="dark"] .cand-gemini-notice span,
+[data-theme="dark"] .cand-btn-gemini-danger span,
+[data-theme="dark"] .cand-gemini-free-link span,
+[data-theme="dark"] .cand-interviews-title span {
+  color: inherit;
+}
+
+[data-theme="dark"] .cand-gemini-badge.badge-heuristic {
+  background: rgba(148, 163, 184, 0.16);
+  color: #CBD5E1;
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+[data-theme="dark"] .cand-ai-link-item {
+  color: #CBD5E1;
+}
+
+[data-theme="dark"] .cand-ai-link-item:hover {
+  color: #60A5FA;
+}

@@ -1,0 +1,1375 @@
+/* ═════════════════════════════════════════════════════════════════════
+   SETTIGATION COMPONENT 95: TETHER (#016BFB ELECTRIC BLUE THEME)
+   Cybernetic dark aesthetic with electric royal blue (#016BFB) accents
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* Full Viewport Background */
+.auth-page-bg {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #060b13;
+  background-image: 
+    radial-gradient(circle at 50% 20%, rgba(1, 107, 251, 0.12) 0%, transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(1, 107, 251, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 10% 70%, rgba(1, 107, 251, 0.06) 0%, transparent 50%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+  padding: 80px 16px 40px;
+  box-sizing: border-box;
+}
+
+/* ── Top Bar with Theme/Language Toggle (Aligned to Top Right) ── */
+.auth-top-bar {
+  position: absolute;
+  top: 20px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: 50;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Center Head Logo inside Card ── */
+.auth-card-logo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.auth-card-logo {
+  width: 80px;
+  height:80px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(1, 107, 251, 0.28));
+  transition: transform 0.25s ease, filter 0.25s ease;
+  user-select: none;
+}
+
+.auth-card-logo:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 6px 16px rgba(1, 107, 251, 0.45));
+}
+
+/* Ambient Ray Background */
+.auth-rays-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.85;
+}
+
+/* ── 100% Settigation Tether Card ── */
+.tether-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 460px;
+  background: rgba(9, 15, 27, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(1, 107, 251, 0.25);
+  border-radius: 24px;
+  box-shadow: 
+    0 30px 80px rgba(0, 0, 0, 0.8),
+    0 0 50px rgba(1, 107, 251, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  padding: 38px 34px 34px;
+  box-sizing: border-box;
+  animation: tetherFadeIn 0.5s ease-out;
+}
+
+@keyframes tetherFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header & Brand Row */
+.tether-header {
+  margin-bottom: 26px;
+}
+
+.tether-brand-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+/* Brand Badge with concentric rings & pulsing dot */
+.tether-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tether-brand-ring {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(1, 107, 251, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: rgba(1, 107, 251, 0.08);
+  box-shadow: 0 0 14px rgba(1, 107, 251, 0.25);
+}
+
+.tether-brand-ring::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(1, 107, 251, 0.35);
+}
+
+.tether-brand-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #016BFB;
+  box-shadow: 0 0 8px #016BFB;
+  animation: tetherPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes tetherPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+    box-shadow: 0 0 8px #016BFB;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+    box-shadow: 0 0 16px #016BFB;
+  }
+}
+
+.tether-brand-text {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3.5px;
+  color: #016BFB;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.tether-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+}
+
+.tether-subtitle {
+  font-size: 13.5px;
+  color: #8fa2c0;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Error Notification */
+.tether-error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: tetherShake 0.4s ease;
+}
+
+/* Contextual Redirect Notice (e.g. from Telegram direct job link) */
+.tether-redirect-notice {
+  background: rgba(1, 107, 251, 0.14);
+  border: 1px solid rgba(1, 107, 251, 0.45);
+  color: #93c5fd;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.45;
+  box-shadow: 0 0 16px rgba(1, 107, 251, 0.15);
+  animation: tetherFadeIn 0.3s ease-out;
+}
+
+.tether-redirect-notice__icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+@keyframes tetherShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Form Container */
+.tether-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Field & Inputs */
+.tether-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tether-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tether-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.tether-forgot {
+  font-size: 12px;
+  color: #016BFB;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.tether-forgot:hover {
+  color: #3b82f6;
+  text-shadow: 0 0 8px rgba(1, 107, 251, 0.4);
+  text-decoration: underline;
+}
+
+/* Registration Skills & Tags */
+.tether-selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.tether-skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(1, 107, 251, 0.15);
+  border: 1px solid rgba(1, 107, 251, 0.4);
+  color: #60a5fa;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  animation: fadeInTag 0.2s ease;
+}
+
+@keyframes fadeInTag {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.tether-skill-tag button {
+  background: transparent;
+  border: none;
+  color: #93c5fd;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1;
+  transition: color 0.15s ease;
+}
+
+.tether-skill-tag button:hover {
+  color: #ef4444;
+}
+
+.tether-skill-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tether-btn-add-skill {
+  background: linear-gradient(135deg, #016BFB 0%, #2563eb 100%);
+  border: none;
+  color: #ffffff;
+  padding: 0 16px;
+  height: 52px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.tether-btn-add-skill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tether-btn-add-skill:not(:disabled):hover {
+  filter: brightness(1.15);
+  box-shadow: 0 0 12px rgba(1, 107, 251, 0.4);
+}
+
+.tether-skills-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.tether-skills-quick-label {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.tether-skill-chip-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tether-skill-chip-btn:hover {
+  background: rgba(1, 107, 251, 0.15);
+  border-color: rgba(1, 107, 251, 0.4);
+  color: #60a5fa;
+}
+
+.tether-skill-chip-btn.selected {
+  background: rgba(1, 107, 251, 0.25);
+  border-color: #016BFB;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   LAKSHAY-ART "CURVY-EARWIG-22" MULTI-LAYER GLOWING ROTATING INPUTS
+   ═════════════════════════════════════════════════════════════════════ */
+
+.tether-poda {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/* Common layer properties */
+.tether-glow,
+.tether-darkBorderBg,
+.tether-white,
+.tether-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* Layer 1: Ambient Neon Glow (blur 24px) */
+.tether-glow {
+  filter: blur(24px);
+  opacity: 0.35;
+  z-index: 1;
+  transition: opacity 0.5s ease;
+}
+
+.tether-glow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 700px;
+  height: 700px;
+  transform: translate(-50%, -50%) rotate(60deg);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-image: conic-gradient(
+    #000,
+    #016BFB 5%,
+    #000 38%,
+    #000 50%,
+    #388bfd 60%,
+    #000 87%
+  );
+  transition: transform 2.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Layer 2: Deep Border Background (blur 3px) */
+.tether-darkBorderBg {
+  filter: blur(3px);
+  z-index: 2;
+}
+
+.tether-darkBorderBg::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 700px;
+  height: 700px;
+  transform: translate(-50%, -50%) rotate(82deg);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-image: conic-gradient(
+    rgba(0, 0, 0, 0),
+    #0a225e,
+    rgba(0, 0, 0, 0) 10%,
+    rgba(0, 0, 0, 0) 50%,
+    #173b98,
+    rgba(0, 0, 0, 0) 60%
+  );
+  transition: transform 2.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Layer 3: Brilliant Bright Edge (blur 1.5px) */
+.tether-white {
+  filter: blur(1.5px);
+  z-index: 3;
+}
+
+.tether-white::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 700px;
+  height: 700px;
+  transform: translate(-50%, -50%) rotate(83deg);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  filter: brightness(1.4);
+  background-image: conic-gradient(
+    rgba(0, 0, 0, 0) 0%,
+    #8ab9ff,
+    rgba(0, 0, 0, 0) 8%,
+    rgba(0, 0, 0, 0) 50%,
+    #ffffff,
+    rgba(0, 0, 0, 0) 58%
+  );
+  transition: transform 2.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Layer 4: Razor Sharp Border (blur 0.5px) */
+.tether-border {
+  filter: blur(0.5px);
+  z-index: 4;
+}
+
+.tether-border::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 700px;
+  height: 700px;
+  transform: translate(-50%, -50%) rotate(70deg);
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  filter: brightness(1.35);
+  background-image: conic-gradient(
+    #080e1c,
+    #016BFB 5%,
+    #080e1c 14%,
+    #080e1c 50%,
+    #5aa0ff 60%,
+    #080e1c 64%
+  );
+  transition: transform 2.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Hover Interactions (Rotates opposite direction) */
+.tether-poda:hover > .tether-glow::before {
+  transform: translate(-50%, -50%) rotate(-120deg);
+}
+.tether-poda:hover > .tether-darkBorderBg::before {
+  transform: translate(-50%, -50%) rotate(-98deg);
+}
+.tether-poda:hover > .tether-white::before {
+  transform: translate(-50%, -50%) rotate(-97deg);
+}
+.tether-poda:hover > .tether-border::before {
+  transform: translate(-50%, -50%) rotate(-110deg);
+}
+
+/* Focus-Within Interactions (Full 360° sweeping rotation) */
+.tether-poda:focus-within > .tether-glow::before {
+  transform: translate(-50%, -50%) rotate(420deg);
+  transition: transform 4s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+.tether-poda:focus-within > .tether-darkBorderBg::before {
+  transform: translate(-50%, -50%) rotate(442deg);
+  transition: transform 4s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+.tether-poda:focus-within > .tether-white::before {
+  transform: translate(-50%, -50%) rotate(443deg);
+  transition: transform 4s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+.tether-poda:focus-within > .tether-border::before {
+  transform: translate(-50%, -50%) rotate(430deg);
+  transition: transform 4s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+.tether-poda:focus-within > .tether-glow,
+.tether-poda.valid > .tether-glow {
+  opacity: 0.75;
+}
+
+/* Inner Core: Holds the icon, text input, and validation checkmark (Single Unified Box) */
+.tether-input-inner,
+.tether-input-wrapper {
+  position: relative;
+  z-index: 5;
+  width: calc(100% - 2.5px);
+  height: calc(100% - 2.5px);
+  background-color: #070c16;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  box-sizing: border-box;
+  transition: background-color 0.25s ease;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.tether-poda:focus-within .tether-input-inner,
+.tether-poda:focus-within .tether-input-wrapper {
+  background-color: #0a1120;
+}
+
+.tether-icon-left {
+  color: #475d86;
+  display: flex;
+  align-items: center;
+  margin-right: 12px;
+  transition: color 0.2s;
+  z-index: 6;
+  flex-shrink: 0;
+}
+
+.tether-poda:focus-within .tether-icon-left,
+.tether-poda.valid .tether-icon-left {
+  color: #016BFB;
+}
+
+/* Ensure the text input itself is completely borderless and seamless inside the single box */
+.auth-page-bg,
+.tether-card,
+.tether-form,
+.tether-poda,
+.tether-input-inner,
+.tether-poda input {
+  color-scheme: dark;
+}
+
+.tether-card input.tether-input,
+.tether-poda input:not([type="checkbox"]),
+.tether-input-inner input,
+.tether-input-wrapper input {
+  flex: 1 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: 14.5px !important;
+  font-family: inherit !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.tether-card input.tether-input:focus,
+.tether-poda input:not([type="checkbox"]):focus,
+.tether-input-inner input:focus,
+.tether-input-wrapper input:focus {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.tether-input::placeholder {
+  color: #475569;
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   BROWSER AUTOFILL STYLING (OVERRIDING NATIVE WHITE / LIGHT-BLUE BOX)
+   ═════════════════════════════════════════════════════════════════════ */
+.auth-page-bg input:-webkit-autofill,
+.auth-page-bg input:-webkit-autofill:hover, 
+.auth-page-bg input:-webkit-autofill:focus, 
+.auth-page-bg input:-webkit-autofill:active,
+.tether-card input:-webkit-autofill,
+.tether-card input:-webkit-autofill:hover, 
+.tether-card input:-webkit-autofill:focus, 
+.tether-card input:-webkit-autofill:active,
+.tether-poda input:-webkit-autofill,
+.tether-poda input:-webkit-autofill:hover,
+.tether-poda input:-webkit-autofill:focus,
+.tether-poda input:-webkit-autofill:active,
+.tether-input-inner input:-webkit-autofill,
+.tether-input-inner input:-webkit-autofill:hover,
+.tether-input-inner input:-webkit-autofill:focus,
+.tether-input-inner input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #070c16 inset !important;
+  box-shadow: 0 0 0 1000px #070c16 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  caret-color: #ffffff !important;
+  background-color: transparent !important;
+  transition: background-color 50000s ease-in-out 0s !important;
+  font-family: inherit !important;
+  font-size: 14.5px !important;
+}
+
+.tether-poda:focus-within input:-webkit-autofill,
+.tether-poda:focus-within input:-webkit-autofill:hover,
+.tether-poda:focus-within input:-webkit-autofill:focus,
+.tether-poda:focus-within input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #0a1120 inset !important;
+  box-shadow: 0 0 0 1000px #0a1120 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* Modern standard :autofill pseudo-class (Firefox & modern browsers) */
+.auth-page-bg input:autofill,
+.auth-page-bg input:autofill:hover,
+.auth-page-bg input:autofill:focus,
+.tether-card input:autofill,
+.tether-card input:autofill:hover,
+.tether-card input:autofill:focus,
+.tether-poda input:autofill,
+.tether-poda input:autofill:hover,
+.tether-poda input:autofill:focus,
+.tether-input-inner input:autofill,
+.tether-input-inner input:autofill:hover,
+.tether-input-inner input:autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #070c16 inset !important;
+  box-shadow: 0 0 0 1000px #070c16 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  caret-color: #ffffff !important;
+  filter: none !important;
+}
+
+.tether-poda:focus-within input:autofill,
+.tether-poda:focus-within input:autofill:hover,
+.tether-poda:focus-within input:autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #0a1120 inset !important;
+  box-shadow: 0 0 0 1000px #0a1120 inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+.tether-icon-right {
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+  color: #475d86;
+  user-select: none;
+}
+
+.tether-icon-right.check {
+  color: #016BFB;
+  background-color: rgba(1, 107, 251, 0.15);
+  border-radius: 50%;
+  padding: 3px;
+  display: flex;
+  animation: checkPop 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.tether-icon-right.eye {
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: color 0.18s, background 0.18s;
+}
+
+.tether-icon-right.eye:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Remember Me Checkbox */
+.tether-remember-row {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+  margin-bottom: 2px;
+  padding: 2px 0;
+}
+
+.tether-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #8fa2c0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tether-checkbox input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid #24355a;
+  border-radius: 5px;
+  background: #080d19;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  margin: 0;
+}
+
+.tether-checkbox input[type="checkbox"]:checked {
+  background: #016BFB;
+  border-color: #016BFB;
+  box-shadow: 0 0 8px rgba(1, 107, 251, 0.45);
+}
+
+.tether-checkbox input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   MODERN ELECTRIC BLUE SUBMIT BUTTON (.tether-btn-submit)
+   Replaces frustrating runaway dodging with a high-performance,
+   smooth-lift ergonomic button with subtle electric blue glow hover.
+   ═════════════════════════════════════════════════════════════════════ */
+.tether-btn-submit {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, #016BFB 0%, #0052cc 100%);
+  color: #ffffff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  user-select: none;
+  outline: none;
+  font-family: inherit;
+  letter-spacing: 0.2px;
+  box-shadow: 0 4px 14px rgba(1, 107, 251, 0.35);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.2s ease,
+              background 0.2s ease;
+  margin-top: 6px;
+}
+
+.tether-btn-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(1, 107, 251, 0.5), 0 0 15px rgba(1, 107, 251, 0.25);
+  filter: brightness(1.06);
+}
+
+.tether-btn-submit:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(1, 107, 251, 0.3);
+  filter: brightness(0.98);
+}
+
+.tether-btn-submit:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(1, 107, 251, 0.4);
+}
+
+.tether-btn-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: 0 2px 6px rgba(1, 107, 251, 0.2);
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   QUICK DEMO ACCOUNTS BOX
+   ═════════════════════════════════════════════════════════════════════ */
+
+.tether-demo-box {
+  margin-top: 14px;
+  padding: 13px 14px;
+  background: rgba(8, 13, 24, 0.7);
+  border: 1px solid rgba(1, 107, 251, 0.18);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.tether-demo-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #64748b;
+  margin: 0 0 9px 0;
+  font-weight: 700;
+}
+
+.tether-demo-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tether-demo-btn {
+  background: #0f172a;
+  border: 1px solid rgba(1, 107, 251, 0.25);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.tether-demo-btn:hover:not(:disabled) {
+  background: rgba(1, 107, 251, 0.2);
+  border-color: #016BFB;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(1, 107, 251, 0.25);
+}
+
+.tether-demo-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tether-demo-pw {
+  font-size: 11px;
+  color: #64748b;
+  margin: 9px 0 0 0;
+}
+
+.tether-demo-pw code {
+  color: #016BFB;
+  background: rgba(1, 107, 251, 0.12);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Switch between Sign In / Register */
+.tether-switch {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #8fa2c0;
+}
+
+.tether-switch a {
+  color: #016BFB;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 4px;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.tether-switch a:hover {
+  color: #3b82f6;
+  text-shadow: 0 0 8px rgba(1, 107, 251, 0.4);
+  text-decoration: underline;
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   REGISTRATION MODE STYLING
+   ═════════════════════════════════════════════════════════════════════ */
+
+.tether-role-toggle {
+  display: flex;
+  background: #080d19;
+  border: 1px solid #1a2744;
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.tether-role-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.tether-role-btn.active {
+  background: linear-gradient(135deg, rgba(1, 107, 251, 0.28), rgba(1, 107, 251, 0.14));
+  color: #016BFB;
+  border: 1px solid rgba(1, 107, 251, 0.4);
+  box-shadow: 0 0 12px rgba(1, 107, 251, 0.2);
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   SUCCESS STATE & UTILITY ANIMATIONS
+   ═════════════════════════════════════════════════════════════════════ */
+
+.tether-success-content {
+  text-align: center;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tether-success-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(1, 107, 251, 0.12);
+  border: 1.5px solid rgba(1, 107, 251, 0.5);
+  box-shadow: 0 0 25px rgba(1, 107, 251, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #016BFB;
+  margin: 6px auto 18px auto;
+  animation: checkPop 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.tether-success-note {
+  font-size: 13px;
+  color: #8fa2c0;
+  line-height: 1.6;
+  margin: 0 0 18px 0;
+  max-width: 360px;
+}
+
+.tether-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: tetherSpin 0.6s linear infinite;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+@keyframes tetherSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   RESPONSIVE DESIGN FOR MOBILE SCREENS
+   ═════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .auth-top-bar {
+    top: 16px;
+    right: 16px;
+    left: 16px;
+  }
+
+  .auth-page-bg {
+    padding: 76px 16px 36px;
+    align-items: flex-start;
+  }
+
+  .tether-card {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-top-bar {
+    top: 14px;
+    right: 14px;
+    left: 14px;
+  }
+
+  .auth-page-bg {
+    padding: 72px 12px 32px;
+    align-items: flex-start;
+  }
+
+  .tether-card {
+    padding: 26px 18px 24px;
+    border-radius: 20px;
+    margin-top: 16px;
+  }
+
+  .tether-title {
+    font-size: 24px;
+  }
+
+  .tether-subtitle {
+    font-size: 12.5px;
+  }
+
+  .tether-input-wrapper {
+    height: 48px;
+    padding: 0 12px;
+  }
+
+  .tether-demo-buttons {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tether-demo-btn {
+    width: 100%;
+    padding: 8px 12px;
+  }
+}
+
+/* ═════════════════════════════════════════════════════════════════════
+   LIGHT MODE OVERRIDES FOR AUTHPAGE
+   Applies when data-theme is "light" or not dark
+   ═════════════════════════════════════════════════════════════════════ */
+:root:not([data-theme="dark"]) .auth-page-bg,
+[data-theme="light"] .auth-page-bg {
+  background-color: #f8fafc;
+  background-image: 
+    radial-gradient(circle at 50% 15%, rgba(1, 107, 251, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 85% 85%, rgba(1, 107, 251, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 10% 70%, rgba(1, 107, 251, 0.04) 0%, transparent 50%);
+  color-scheme: light;
+}
+
+:root:not([data-theme="dark"]) .auth-rays-bg,
+[data-theme="light"] .auth-rays-bg {
+  opacity: 0.25;
+}
+
+:root:not([data-theme="dark"]) .tether-card,
+[data-theme="light"] .tether-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 
+    0 20px 45px -10px rgba(15, 23, 42, 0.08),
+    0 8px 24px -5px rgba(1, 107, 251, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.04);
+  color-scheme: light;
+}
+
+:root:not([data-theme="dark"]) .tether-title,
+[data-theme="light"] .tether-title {
+  color: #0f172a;
+}
+
+:root:not([data-theme="dark"]) .tether-subtitle,
+[data-theme="light"] .tether-subtitle {
+  color: #64748b;
+}
+
+:root:not([data-theme="dark"]) .tether-label,
+[data-theme="light"] .tether-label {
+  color: #334155;
+}
+
+:root:not([data-theme="dark"]) .tether-forgot,
+[data-theme="light"] .tether-forgot {
+  color: #016BFB;
+}
+
+:root:not([data-theme="dark"]) .tether-forgot:hover,
+[data-theme="light"] .tether-forgot:hover {
+  color: #0052cc;
+}
+
+:root:not([data-theme="dark"]) .tether-redirect-notice,
+[data-theme="light"] .tether-redirect-notice {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
+  box-shadow: 0 2px 10px rgba(1, 107, 251, 0.08);
+}
+
+/* Hide dark conic glow overlays in light mode to keep input clean */
+:root:not([data-theme="dark"]) .tether-glow,
+:root:not([data-theme="dark"]) .tether-darkBorderBg,
+:root:not([data-theme="dark"]) .tether-white,
+:root:not([data-theme="dark"]) .tether-border,
+[data-theme="light"] .tether-glow,
+[data-theme="light"] .tether-darkBorderBg,
+[data-theme="light"] .tether-white,
+[data-theme="light"] .tether-border {
+  display: none !important;
+}
+
+/* Light mode input boxes */
+:root:not([data-theme="dark"]) .tether-poda,
+[data-theme="light"] .tether-poda {
+  background: transparent;
+}
+
+:root:not([data-theme="dark"]) .tether-input-inner,
+:root:not([data-theme="dark"]) .tether-input-wrapper,
+[data-theme="light"] .tether-input-inner,
+[data-theme="light"] .tether-input-wrapper {
+  background-color: #f8fafc;
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+
+:root:not([data-theme="dark"]) .tether-poda:focus-within .tether-input-inner,
+:root:not([data-theme="dark"]) .tether-poda:focus-within .tether-input-wrapper,
+[data-theme="light"] .tether-poda:focus-within .tether-input-inner,
+[data-theme="light"] .tether-poda:focus-within .tether-input-wrapper {
+  background-color: #ffffff;
+  border-color: #016BFB !important;
+  box-shadow: 0 0 0 3px rgba(1, 107, 251, 0.15) !important;
+}
+
+:root:not([data-theme="dark"]) .tether-card input.tether-input,
+:root:not([data-theme="dark"]) .tether-poda input:not([type="checkbox"]),
+:root:not([data-theme="dark"]) .tether-input-inner input,
+:root:not([data-theme="dark"]) .tether-input-wrapper input,
+[data-theme="light"] .tether-card input.tether-input,
+[data-theme="light"] .tether-poda input:not([type="checkbox"]),
+[data-theme="light"] .tether-input-inner input,
+[data-theme="light"] .tether-input-wrapper input {
+  color: #0f172a !important;
+  caret-color: #016BFB !important;
+}
+
+:root:not([data-theme="dark"]) .tether-input::placeholder,
+[data-theme="light"] .tether-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+:root:not([data-theme="dark"]) .tether-icon-left,
+[data-theme="light"] .tether-icon-left {
+  color: #64748b;
+}
+
+:root:not([data-theme="dark"]) .tether-poda:focus-within .tether-icon-left,
+:root:not([data-theme="dark"]) .tether-poda.valid .tether-icon-left,
+[data-theme="light"] .tether-poda:focus-within .tether-icon-left,
+[data-theme="light"] .tether-poda.valid .tether-icon-left {
+  color: #016BFB;
+}
+
+:root:not([data-theme="dark"]) .tether-icon-right.eye,
+[data-theme="light"] .tether-icon-right.eye {
+  color: #64748b;
+}
+
+:root:not([data-theme="dark"]) .tether-icon-right.eye:hover,
+[data-theme="light"] .tether-icon-right.eye:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+/* Light mode demo box */
+:root:not([data-theme="dark"]) .tether-demo-box,
+[data-theme="light"] .tether-demo-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+:root:not([data-theme="dark"]) .tether-demo-title,
+[data-theme="light"] .tether-demo-title {
+  color: #64748b;
+}
+
+:root:not([data-theme="dark"]) .tether-demo-btn,
+[data-theme="light"] .tether-demo-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+}
+
+:root:not([data-theme="dark"]) .tether-demo-btn:hover:not(:disabled),
+[data-theme="light"] .tether-demo-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #016BFB;
+  color: #016BFB;
+  box-shadow: 0 2px 8px rgba(1, 107, 251, 0.15);
+}
+
+:root:not([data-theme="dark"]) .tether-demo-pw,
+[data-theme="light"] .tether-demo-pw {
+  color: #64748b;
+}
+
+:root:not([data-theme="dark"]) .tether-demo-pw code,
+[data-theme="light"] .tether-demo-pw code {
+  color: #016BFB;
+  background: #eff6ff;
+}
+
+/* Light mode switch */
+:root:not([data-theme="dark"]) .tether-switch,
+[data-theme="light"] .tether-switch {
+  color: #64748b;
+}
+
+:root:not([data-theme="dark"]) .tether-switch a,
+[data-theme="light"] .tether-switch a {
+  color: #016BFB;
+}
+
+:root:not([data-theme="dark"]) .tether-switch a:hover,
+[data-theme="light"] .tether-switch a:hover {
+  color: #0052cc;
+}
+
+/* Light mode role toggle */
+:root:not([data-theme="dark"]) .tether-role-toggle,
+[data-theme="light"] .tether-role-toggle {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+:root:not([data-theme="dark"]) .tether-role-btn,
+[data-theme="light"] .tether-role-btn {
+  color: #64748b;
+}
+
+:root:not([data-theme="dark"]) .tether-role-btn.active,
+[data-theme="light"] .tether-role-btn.active {
+  background: #ffffff;
+  color: #016BFB;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Light mode skills */
+:root:not([data-theme="dark"]) .tether-skill-tag,
+[data-theme="light"] .tether-skill-tag {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+}
+
+:root:not([data-theme="dark"]) .tether-skill-chip-btn,
+[data-theme="light"] .tether-skill-chip-btn {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+}
+
+:root:not([data-theme="dark"]) .tether-skill-chip-btn:hover,
+[data-theme="light"] .tether-skill-chip-btn:hover {
+  background: #eff6ff;
+  border-color: #016BFB;
+  color: #016BFB;
+}
+
+:root:not([data-theme="dark"]) .tether-skill-chip-btn.selected,
+[data-theme="light"] .tether-skill-chip-btn.selected {
+  background: #016BFB;
+  border-color: #016BFB;
+  color: #ffffff;
+}
+
+/* Light mode autofill overrides */
+:root:not([data-theme="dark"]) .auth-page-bg input:-webkit-autofill,
+:root:not([data-theme="dark"]) .auth-page-bg input:-webkit-autofill:hover, 
+:root:not([data-theme="dark"]) .auth-page-bg input:-webkit-autofill:focus, 
+:root:not([data-theme="dark"]) .auth-page-bg input:-webkit-autofill:active,
+:root:not([data-theme="dark"]) .tether-card input:-webkit-autofill,
+:root:not([data-theme="dark"]) .tether-input-inner input:-webkit-autofill,
+[data-theme="light"] .auth-page-bg input:-webkit-autofill,
+[data-theme="light"] .auth-page-bg input:-webkit-autofill:hover, 
+[data-theme="light"] .auth-page-bg input:-webkit-autofill:focus, 
+[data-theme="light"] .auth-page-bg input:-webkit-autofill:active,
+[data-theme="light"] .tether-card input:-webkit-autofill,
+[data-theme="light"] .tether-input-inner input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #f8fafc inset !important;
+  box-shadow: 0 0 0 1000px #f8fafc inset !important;
+  -webkit-text-fill-color: #0f172a !important;
+  color: #0f172a !important;
+}
+
+:root:not([data-theme="dark"]) .tether-poda:focus-within input:-webkit-autofill,
+[data-theme="light"] .tether-poda:focus-within input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #0f172a !important;
+  color: #0f172a !important;
+}
