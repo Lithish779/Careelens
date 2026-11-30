@@ -1,0 +1,256 @@
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Tether Fields */
+.tether-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tether-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tether-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #016BFB;
+  letter-spacing: 0.5px;
+}
+
+.tether-forgot {
+  font-size: 13px;
+  color: #016BFB;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.tether-forgot:hover {
+  color: #3b82f6;
+  text-decoration: underline;
+}
+
+.tether-input-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #080d19;
+  border: 1px solid #1a2744;
+  border-radius: 12px;
+  padding: 0 16px;
+  height: 52px;
+  transition: all 0.2s ease;
+}
+
+.tether-input-wrapper:focus-within {
+  border-color: #016BFB;
+  box-shadow: 0 0 0 3px rgba(1, 107, 251, 0.2);
+}
+
+.tether-input-wrapper.valid {
+  border-color: #016BFB;
+}
+
+.tether-icon-left {
+  color: #475d86;
+  display: flex;
+  align-items: center;
+  margin-right: 12px;
+}
+
+.tether-icon-right {
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+}
+
+.tether-icon-right.check {
+  color: #016BFB;
+  background-color: rgba(1, 107, 251, 0.15);
+  border-radius: 50%;
+  padding: 2px;
+}
+
+.tether-icon-right.eye {
+  color: #475d86;
+  cursor: pointer;
+}
+
+.tether-icon-right.eye:hover {
+  color: #ffffff;
+}
+
+.tether-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.tether-input::placeholder {
+  color: #475569;
+}
+
+/* Button & Track */
+.tether-track-container {
+  margin-top: 16px;
+  position: relative;
+  height: 56px;
+  width: 100%;
+}
+
+.tether-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px dashed rgba(1, 107, 251, 0.35);
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: border-color 0.3s ease;
+}
+
+.tether-track::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background-color: transparent;
+  border: 2px solid rgba(1, 107, 251, 0.4);
+  border-radius: 50%;
+  position: absolute;
+}
+
+.tether-track.locked {
+  border-color: transparent;
+}
+.tether-track.locked::before {
+  display: none;
+}
+
+/* The Glowing Cable */
+.tether-cable {
+  position: absolute;
+  top: calc(50% - 2px);
+  left: 50%;
+  height: 4px;
+  background: linear-gradient(90deg, rgba(1, 107, 251, 0.4), #016BFB);
+  box-shadow: 0 0 10px rgba(1, 107, 251, 0.8), 0 0 4px rgba(255, 255, 255, 0.5);
+  transform-origin: 0 50%;
+  z-index: 2;
+  border-radius: 2px;
+  transition: width 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+              transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.tether-btn-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.tether-btn {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 28px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.tether-btn.unlocked {
+  background-color: #121a2c;
+  color: #ffffff;
+  border: 1px solid #1e2d4d;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.tether-btn.locked {
+  background: linear-gradient(135deg, #2b8aff, #016BFB);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 0 20px rgba(1, 107, 251, 0.5);
+}
+
+/* Footer Status */
+.tether-status {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #8fa2c0;
+}
+
+.tether-status-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tether-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ffaa44;
+}
+
+.tether-status-dot.locked {
+  background-color: #016BFB;
+  box-shadow: 0 0 8px #016BFB;
+}
+
+.tether-status-msg.locked {
+  color: #016BFB;
+  font-weight: 500;
+}
+
+.tether-keyboard-hints {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.tether-key {
+  background-color: #121a2c;
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tether-create {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #8fa2c0;
+}
+
+.tether-create a {
+  color: #016BFB;
+  text-decoration: none;
+  font-weight: 600;
+}
