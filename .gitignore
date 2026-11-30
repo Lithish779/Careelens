@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+
+# React / Node.js
+node_modules/
+dist/
+.vite/
+
+# Testing and coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary notes
+/note.txt
+/note.md
+
+# Private learning directory
+my-learning/
+
+# Temporary test client
+backend-api-test/
+
+# Demo seed data manifest
+.demo_seed_manifest.json
+*.demo_manifest.json
+
+# Local batch scripts
+run_servers.bat
+bat
+
+# Archify and Graphify output directories
+.archify/
+graphify-out/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Architecture masterclass
+explain/
+
