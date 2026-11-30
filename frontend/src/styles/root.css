@@ -1,0 +1,180 @@
+/* root.css */
+:root {
+  /* Brand Colors - Vivid Electric Blue Theme (#016BFB) */
+  --color-primary: #016BFB;
+  --color-primary-hover: #0058d4;
+  --color-primary-light: #60a5fa;
+  --color-primary-soft: #ebf3ff;
+  --color-primary-active: #004ecc;
+  
+  /* Sidebar Colors for Admin/Company */
+  --color-sidebar-bg: #1b2b44;
+  --color-sidebar-text: #f8fafc;
+  --color-sidebar-muted: #94a3b8;
+  --color-sidebar-active: #273e63;
+  --color-sidebar-border: #2d476d;
+
+  /* Backgrounds */
+  --color-background: #f8fafc; /* For candidate layout */
+  --color-bg-primary: #f8fafc; /* For admin layout */
+  --color-surface: #ffffff;
+  --color-surface-hover: #f1f5f9;
+
+  /* Text */
+  --color-text: #0f172a;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+
+  /* Borders and Focus */
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-focus-ring: #016BFB;
+
+  /* Semantic Colors */
+  --color-success: #16a34a;
+  --color-success-bg: #dcfce7;
+  
+  --color-warning: #d97706;
+  --color-warning-bg: #fef3c7;
+  
+  --color-danger: #dc2626;
+  --color-danger-border: #fca5a5;
+  --color-danger-bg: #fee2e2;
+  --color-error: #dc2626; /* Alias for danger */
+  --color-error-bg: #fee2e2;
+  
+  --color-info: #0284c7;
+  --color-info-bg: #e0f2fe;
+
+  /* Typography */
+  --font-family-en: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-family-kh: "Kantumruy Pro", system-ui, sans-serif;
+  --font-primary: var(--font-family-en);
+  --font-body: var(--font-family-en);
+  --font-khmer: var(--font-family-kh);
+  
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Layout & Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  
+  --container-width: 80rem; /* 1280px */
+  --sidebar-width: 72px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+}
+
+/* Galaxy Dark Mode */
+[data-theme="dark"] {
+  /* Brand Accents — CareerLens signature vivid blue #016BFB */
+  --color-primary: #016BFB;
+  --color-primary-hover: #257bfd;
+  --color-primary-light: #60a5fa;
+  --color-primary-soft: rgba(1, 107, 251, 0.2);
+  --color-primary-active: #0058d4;
+  --color-primary-glow: rgba(1, 107, 251, 0.45);
+
+  /* Galaxy Cosmic Palette */
+  --galaxy-space-deep: #050814;
+  --galaxy-space-mid: #070c1e;
+  --galaxy-space-nebula: #0e1638;
+  --galaxy-nebula-purple: rgba(139, 92, 246, 0.22);
+  --galaxy-nebula-blue: rgba(1, 107, 251, 0.25);
+  --galaxy-starlight: #ffffff;
+
+  /* Backgrounds — deep space midnight navy */
+  --color-background: #060a19;
+  --color-bg-primary: #060a19;
+  
+  /* Glassmorphism & Surface Cards — luminous translucent deep cosmic navy */
+  --color-surface: rgba(12, 19, 44, 0.78);
+  --color-surface-solid: #0d152e;
+  --color-surface-hover: rgba(22, 35, 74, 0.88);
+  --color-surface-active: rgba(30, 48, 98, 0.95);
+
+  /* Sidebar — deep cosmos translucent panel */
+  --color-sidebar-bg: rgba(7, 11, 26, 0.96);
+  --color-sidebar-text: #ffffff;
+  --color-sidebar-muted: #cbd5e1;
+  --color-sidebar-active: rgba(1, 107, 251, 0.25);
+  --color-sidebar-border: rgba(1, 107, 251, 0.25);
+
+  /* Text — bright, crisp, high-contrast readable stars against dark space */
+  --color-text: #ffffff;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #f1f5f9;
+  --color-text-muted: #e2e8f0;
+
+  /* Borders & Glows */
+  --color-border: rgba(99, 142, 203, 0.28);
+  --color-border-strong: rgba(147, 197, 253, 0.5);
+  --color-focus-ring: #016BFB;
+  --galaxy-glow: 0 0 24px rgba(1, 107, 251, 0.35);
+  --galaxy-border-glow: 0 0 14px rgba(1, 107, 251, 0.3);
+  --galaxy-card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45), 0 0 1px 1px rgba(1, 107, 251, 0.15);
+
+  /* Semantic Cosmic Tones */
+  --color-success: #34d399;
+  --color-success-bg: rgba(16, 185, 129, 0.18);
+  
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(245, 158, 11, 0.18);
+  
+  --color-danger: #f87171;
+  --color-danger-border: rgba(239, 68, 68, 0.4);
+  --color-danger-bg: rgba(239, 68, 68, 0.18);
+  --color-error: #f87171;
+  --color-error-bg: rgba(239, 68, 68, 0.18);
+  
+  --color-info: #016BFB;
+  --color-info-bg: rgba(1, 107, 251, 0.22);
+}
+
+/* Khmer language typography — Kantumruy Pro with appropriate line-height for diacritics */
+html[lang="km"],
+:root:lang(km),
+[lang="km"] {
+  --font-primary: var(--font-family-kh);
+  --font-body: var(--font-family-kh);
+}
+
+html[lang="km"] body,
+[lang="km"] body {
+  font-family: var(--font-family-kh);
+  line-height: 1.65;
+}
+
+html[lang="km"] * {
+  font-family: var(--font-family-kh) !important;
+}
+
+html[lang="km"] button,
+html[lang="km"] input,
+html[lang="km"] select,
+html[lang="km"] textarea,
+html[lang="km"] optgroup {
+  font-family: var(--font-family-kh) !important;
+}

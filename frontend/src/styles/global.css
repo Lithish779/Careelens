@@ -1,0 +1,833 @@
+/* global.css */
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover:not([class*="btn"]):not([class*="-btn"]):not([class*="_btn"]):not([role="button"]):not(.button) {
+  color: var(--color-primary-hover);
+}
+
+/* Ensure button-styled anchors always preserve high-contrast white text on hover */
+.cand-spotlight-btn,
+.cand-spotlight-btn:hover,
+.cand-spotlight-btn:focus,
+.cand-spotlight-btn:active,
+.cand-performer-btn,
+.cand-performer-btn:hover,
+.cand-performer-btn:focus,
+.cand-performer-btn:active,
+.comp-spotlight-btn,
+.comp-spotlight-btn:hover,
+.comp-spotlight-btn:focus,
+.comp-spotlight-btn:active,
+.spotlight-action-btn,
+.spotlight-action-btn:hover,
+.spotlight-action-btn:focus,
+.spotlight-action-btn:active,
+.performer-action-btn,
+.performer-action-btn:hover,
+.performer-action-btn:focus,
+.performer-action-btn:active,
+.comp-performer-btn,
+.comp-performer-btn:hover,
+.comp-performer-btn:focus,
+.comp-performer-btn:active,
+.btn--primary,
+.btn--primary:hover,
+.btn--primary:focus,
+.btn--primary:active {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+/* Legacy global utilities */
+
+
+
+
+
+
+/* General elements */
+div {
+  box-sizing: border-box;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: var(--color-text-muted);
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Buttons */
+button {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Inputs */
+input,
+textarea,
+select {
+  font-family: inherit;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-focus-ring);
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Lists */
+ul,
+ol {
+  padding-left: 20px;
+}
+
+/* Cards */
+.card {
+  background: var(--color-surface);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Flex utility */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+/* ==========================================================================
+   Galaxy Dark Mode System Styling
+   ========================================================================== */
+
+/* Smooth theme transitions */
+body, 
+.admin-main, 
+.candidate-layout__main, 
+.company-main, 
+.company-shell,
+.admin-header, 
+.header, 
+.company-header, 
+.admin-sidebar, 
+.candidate-sidebar, 
+.collapsible-sidebar,
+.card,
+.stat-card,
+.dashboard-card,
+.cj-card,
+.table-container {
+  transition: background-color 0.28s ease, 
+              border-color 0.28s ease, 
+              color 0.28s ease, 
+              box-shadow 0.28s ease;
+}
+
+/* ── Dark Mode Base Background (Solid, Clean, Zero Stars) ─────────────────── */
+html[data-theme="dark"] {
+  --chart-grid-stroke: rgba(99, 142, 203, 0.16);
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--color-bg-primary, #060a19) !important;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ── Dashboard & Workspace Shells ─────────────────────────────────────────── */
+[data-theme="dark"] .company-shell,
+[data-theme="dark"] .admin-layout,
+[data-theme="dark"] .candidate-layout,
+[data-theme="dark"] .main-layout,
+[data-theme="dark"] .admin-main,
+[data-theme="dark"] .admin-content,
+[data-theme="dark"] .candidate-layout__main,
+[data-theme="dark"] .candidate-layout__content,
+[data-theme="dark"] .company-main,
+[data-theme="dark"] .company-content,
+[data-theme="dark"] .workspace-page,
+[data-theme="dark"] .cand-dash-container,
+[data-theme="dark"] .comp-dash-container,
+[data-theme="dark"] .modern-dashboard-layout {
+  background: var(--color-bg-primary, #060a19) !important;
+  background-color: var(--color-bg-primary, #060a19) !important;
+}
+
+[data-theme="dark"] #root {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* ── Luminous Glassmorphism Boxes & Panels across Admin, Candidate & Company ─────── */
+[data-theme="dark"] .card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .dashboard-card,
+[data-theme="dark"] .admin-card,
+[data-theme="dark"] .admin-stat-card,
+[data-theme="dark"] .cj-card,
+[data-theme="dark"] .job-card,
+[data-theme="dark"] .app-card,
+[data-theme="dark"] .saved-job-card,
+[data-theme="dark"] .application-card,
+[data-theme="dark"] .table-container,
+[data-theme="dark"] .messages-sidebar,
+[data-theme="dark"] .messages-chat,
+[data-theme="dark"] .profile-card,
+[data-theme="dark"] .resume-card,
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .company-card,
+[data-theme="dark"] .applicant-card,
+[data-theme="dark"] .workspace-card,
+[data-theme="dark"] .workspace-panel,
+[data-theme="dark"] .workspace-stat,
+[data-theme="dark"] .workspace-table-wrap,
+[data-theme="dark"] .dashboard-panel,
+[data-theme="dark"] .cand-spotlight-card,
+[data-theme="dark"] .cand-overview-card,
+[data-theme="dark"] .cand-performer-card,
+[data-theme="dark"] .cand-jobs-panel,
+[data-theme="dark"] .cand-process-card,
+[data-theme="dark"] .cand-banner-card,
+[data-theme="dark"] .cand-stat-card,
+[data-theme="dark"] .cand-action-card,
+[data-theme="dark"] .cand-rec-card,
+[data-theme="dark"] .cand-app-card,
+[data-theme="dark"] .cand-profile-card,
+[data-theme="dark"] .cand-pipeline-card,
+[data-theme="dark"] .comp-spotlight-card,
+[data-theme="dark"] .comp-overview-card,
+[data-theme="dark"] .comp-performer-card,
+[data-theme="dark"] .comp-jobs-panel,
+[data-theme="dark"] .comp-process-card,
+[data-theme="dark"] .comp-banner-card,
+[data-theme="dark"] .comp-stat-card,
+[data-theme="dark"] .comp-action-card,
+[data-theme="dark"] .comp-job-card,
+[data-theme="dark"] .comp-profile-card,
+[data-theme="dark"] .comp-pipeline-card,
+[data-theme="dark"] .modern-spotlight-card,
+[data-theme="dark"] .modern-overview-card,
+[data-theme="dark"] .modern-performer-card,
+[data-theme="dark"] .modern-stat-card,
+[data-theme="dark"] .modern-action-card,
+[data-theme="dark"] .modern-panel,
+[data-theme="dark"] .modern-card,
+[data-theme="dark"] .modern-overview-chart-card,
+[data-theme="dark"] .modern-quick-stats-panel,
+[data-theme="dark"] .scenic-banner-card,
+[data-theme="dark"] .modern-process-card,
+[data-theme="dark"] .crud-modal,
+[data-theme="dark"] .profile-form-card,
+[data-theme="dark"] .saved-jobs__empty,
+[data-theme="dark"] .applicant-row {
+  background: rgba(13, 21, 48, 0.82) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(99, 142, 203, 0.32) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45), 0 0 1px 1px rgba(99, 142, 203, 0.15) !important;
+  color: #ffffff !important;
+}
+
+/* Glowing hover state */
+[data-theme="dark"] .card:hover,
+[data-theme="dark"] .stat-card:hover,
+[data-theme="dark"] .cj-card:hover,
+[data-theme="dark"] .job-card:hover,
+[data-theme="dark"] .saved-job-card:hover,
+[data-theme="dark"] .app-card:hover,
+[data-theme="dark"] .workspace-card:hover,
+[data-theme="dark"] .workspace-panel:hover,
+[data-theme="dark"] .admin-card:hover,
+[data-theme="dark"] .cand-stat-card:hover,
+[data-theme="dark"] .comp-stat-card:hover,
+[data-theme="dark"] .cand-spotlight-card:hover,
+[data-theme="dark"] .comp-spotlight-card:hover,
+[data-theme="dark"] .modern-spotlight-card:hover,
+[data-theme="dark"] .cand-overview-card:hover,
+[data-theme="dark"] .comp-overview-card:hover,
+[data-theme="dark"] .modern-overview-chart-card:hover,
+[data-theme="dark"] .modern-quick-stats-panel:hover,
+[data-theme="dark"] .modern-process-card:hover,
+[data-theme="dark"] .comp-jobs-panel:hover,
+[data-theme="dark"] .comp-process-card:hover {
+  border-color: rgba(147, 197, 253, 0.55) !important;
+  box-shadow: 0 12px 36px 0 rgba(0, 0, 0, 0.55), 0 0 20px rgba(99, 142, 203, 0.35) !important;
+}
+
+/* Sub-elements inside cards & boxes across all roles */
+[data-theme="dark"] .cand-dual-stats,
+[data-theme="dark"] .comp-dual-stats,
+[data-theme="dark"] .modern-dual-stats,
+[data-theme="dark"] .performer-dual-stats,
+[data-theme="dark"] .cand-interviews-box,
+[data-theme="dark"] .comp-interviews-box,
+[data-theme="dark"] .overview-chart-box,
+[data-theme="dark"] .comp-chart-box,
+[data-theme="dark"] .metric-chip,
+[data-theme="dark"] .comp-stat-box {
+  background: rgba(18, 30, 68, 0.72) !important;
+  border: 1px solid rgba(99, 142, 203, 0.28) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .cand-dual-stat-item strong,
+[data-theme="dark"] .comp-dual-stat-item strong,
+[data-theme="dark"] .modern-dual-stat-item strong,
+[data-theme="dark"] .dual-stat-item strong,
+[data-theme="dark"] .metric-chip-value,
+[data-theme="dark"] .comp-stat-val {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .cand-dual-stat-item span,
+[data-theme="dark"] .comp-dual-stat-item span,
+[data-theme="dark"] .modern-dual-stat-item span,
+[data-theme="dark"] .dual-stat-item span,
+[data-theme="dark"] .metric-chip-label,
+[data-theme="dark"] .comp-stat-lbl {
+  color: #f1f5f9 !important;
+}
+
+/* Process rows, audit rows, job rows & activity items */
+[data-theme="dark"] .cand-process-item,
+[data-theme="dark"] .comp-process-item,
+[data-theme="dark"] .process-item-card {
+  background: rgba(16, 26, 60, 0.78) !important;
+  border-top: 1px solid rgba(99, 142, 203, 0.25) !important;
+  border-right: 1px solid rgba(99, 142, 203, 0.25) !important;
+  border-bottom: 1px solid rgba(99, 142, 203, 0.25) !important;
+  border-left-width: 4px !important;
+  border-left-style: solid !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .audit-item-row,
+[data-theme="dark"] .quick-stat-row,
+[data-theme="dark"] .comp-job-row-card {
+  background: rgba(16, 26, 60, 0.78) !important;
+  border: 1px solid rgba(99, 142, 203, 0.25) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .cand-process-item:hover,
+[data-theme="dark"] .comp-process-item:hover,
+[data-theme="dark"] .process-item-card:hover {
+  background: rgba(24, 38, 86, 0.92) !important;
+  border-top-color: rgba(99, 142, 203, 0.5) !important;
+  border-right-color: rgba(99, 142, 203, 0.5) !important;
+  border-bottom-color: rgba(99, 142, 203, 0.5) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-theme="dark"] .audit-item-row:hover,
+[data-theme="dark"] .quick-stat-row:hover,
+[data-theme="dark"] .comp-job-row-card:hover {
+  background: rgba(24, 38, 86, 0.92) !important;
+  border-color: rgba(99, 142, 203, 0.5) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-theme="dark"] .cand-process-job,
+[data-theme="dark"] .comp-process-job,
+[data-theme="dark"] .comp-process-cand,
+[data-theme="dark"] .process-item-title,
+[data-theme="dark"] .audit-name,
+[data-theme="dark"] .comp-job-role-title,
+[data-theme="dark"] .quick-stat-label {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .cand-process-co,
+[data-theme="dark"] .comp-process-co,
+[data-theme="dark"] .comp-process-role,
+[data-theme="dark"] .process-item-sub,
+[data-theme="dark"] .audit-time,
+[data-theme="dark"] .comp-job-row-meta,
+[data-theme="dark"] .quick-stat-val {
+  color: #f1f5f9 !important;
+}
+
+/* Luminous Status Pills across all roles (preserve semantic color pills) */
+[data-theme="dark"] .cand-status-pill,
+[data-theme="dark"] .comp-status-pill,
+[data-theme="dark"] .metric-chip-trend {
+  background: rgba(99, 142, 203, 0.25) !important;
+  border: 1px solid rgba(99, 142, 203, 0.4) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .process-time-pill {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border: 1px solid rgba(99, 142, 203, 0.32) !important;
+}
+
+/* Header Count/Progress Pills */
+[data-theme="dark"] .cand-process-pill,
+[data-theme="dark"] .comp-process-pill,
+[data-theme="dark"] .process-count-badge {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #CBD5E1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+/* ── Bright & Crisp High-Contrast Text in Dark Mode ─────────────────────── */
+/* Zero-specificity defaults for unstyled elements so component/badge colors win cleanly */
+[data-theme="dark"] :where(h1, h2, h3, h4, h5, h6, strong, b, label) {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] :where(p, span):not(.badge):not(.status-badge):not(.cand-avatar-circle):not(.comp-avatar-circle):not(.modern-avatar-badge):not(.stat-val) {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .stat-val,
+[data-theme="dark"] .cand-stat-num,
+[data-theme="dark"] .comp-stat-num,
+[data-theme="dark"] .modern-stat-num,
+[data-theme="dark"] .cand-banner-title,
+[data-theme="dark"] .comp-banner-title,
+[data-theme="dark"] .modern-banner-title,
+[data-theme="dark"] .workspace-heading h1,
+[data-theme="dark"] .cand-greeting-title,
+[data-theme="dark"] .comp-greeting-title,
+[data-theme="dark"] .modern-greeting-title,
+[data-theme="dark"] .cand-spotlight-title,
+[data-theme="dark"] .cand-overview-title,
+[data-theme="dark"] .cand-panel-title,
+[data-theme="dark"] .cand-process-title,
+[data-theme="dark"] .cand-rec-title,
+[data-theme="dark"] .cand-app-title,
+[data-theme="dark"] .comp-spotlight-title,
+[data-theme="dark"] .comp-overview-title,
+[data-theme="dark"] .comp-panel-title,
+[data-theme="dark"] .comp-process-title,
+[data-theme="dark"] .comp-job-title,
+[data-theme="dark"] .comp-app-title,
+[data-theme="dark"] .modern-overview-title,
+[data-theme="dark"] .modern-stat-title,
+[data-theme="dark"] .overview-title,
+[data-theme="dark"] .quick-stats-header h3,
+[data-theme="dark"] .audit-title,
+[data-theme="dark"] .scenic-banner-title,
+[data-theme="dark"] .process-title,
+[data-theme="dark"] .performer-title,
+[data-theme="dark"] .admin-header-title,
+[data-theme="dark"] .admin-mobile-title,
+[data-theme="dark"] .crud-modal-header h2,
+[data-theme="dark"] .applicant-name,
+[data-theme="dark"] .applications-list__header,
+[data-theme="dark"] .saved-jobs__count {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .text-muted,
+[data-theme="dark"] .workspace-muted,
+[data-theme="dark"] .stat-label,
+[data-theme="dark"] .cand-greeting-sub,
+[data-theme="dark"] .comp-greeting-sub,
+[data-theme="dark"] .modern-greeting-sub,
+[data-theme="dark"] .cand-banner-desc,
+[data-theme="dark"] .comp-banner-desc,
+[data-theme="dark"] .modern-banner-desc,
+[data-theme="dark"] .cand-stat-label,
+[data-theme="dark"] .comp-stat-label,
+[data-theme="dark"] .modern-stat-label,
+[data-theme="dark"] .cand-spotlight-desc,
+[data-theme="dark"] .cand-overview-sub,
+[data-theme="dark"] .cand-panel-sub,
+[data-theme="dark"] .cand-rec-company,
+[data-theme="dark"] .cand-rec-location,
+[data-theme="dark"] .cand-app-company,
+[data-theme="dark"] .cand-app-date,
+[data-theme="dark"] .comp-spotlight-desc,
+[data-theme="dark"] .comp-overview-sub,
+[data-theme="dark"] .comp-panel-sub,
+[data-theme="dark"] .modern-overview-sub,
+[data-theme="dark"] .overview-sub,
+[data-theme="dark"] .audit-sub,
+[data-theme="dark"] .process-sub,
+[data-theme="dark"] .scenic-banner-desc,
+[data-theme="dark"] .legend-item,
+[data-theme="dark"] .process-empty-box,
+[data-theme="dark"] .comp-empty-process,
+[data-theme="dark"] .comp-empty-box,
+[data-theme="dark"] .applicant-title {
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .admin-breadcrumb {
+  color: #a78bfa !important;
+}
+
+/* Spotlight action buttons & badges */
+[data-theme="dark"] .cand-spotlight-btn,
+[data-theme="dark"] .comp-spotlight-btn,
+[data-theme="dark"] .spotlight-action-btn,
+[data-theme="dark"] .performer-action-btn,
+[data-theme="dark"] .cand-performer-btn,
+[data-theme="dark"] .comp-performer-btn {
+  background: var(--color-primary, #016BFB) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .cand-spotlight-btn:hover,
+[data-theme="dark"] .comp-spotlight-btn:hover,
+[data-theme="dark"] .spotlight-action-btn:hover,
+[data-theme="dark"] .performer-action-btn:hover,
+[data-theme="dark"] .cand-performer-btn:hover,
+[data-theme="dark"] .comp-performer-btn:hover {
+  background: var(--color-primary-hover, #0058d4) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .cand-overview-badge,
+[data-theme="dark"] .comp-overview-badge,
+[data-theme="dark"] .performer-tag {
+  background: rgba(99, 142, 203, 0.22) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(99, 142, 203, 0.35) !important;
+}
+
+/* Sub-card list items & pills */
+[data-theme="dark"] .cand-spotlight-pill,
+[data-theme="dark"] .comp-spotlight-pill,
+[data-theme="dark"] .modern-pill {
+  background: rgba(99, 142, 203, 0.2) !important;
+  border-color: rgba(99, 142, 203, 0.4) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .cand-action-item,
+[data-theme="dark"] .comp-action-item,
+[data-theme="dark"] .modern-action-item,
+[data-theme="dark"] .workspace-row {
+  background: rgba(18, 28, 62, 0.6) !important;
+  border-color: rgba(99, 142, 203, 0.24) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .cand-action-item:hover,
+[data-theme="dark"] .comp-action-item:hover,
+[data-theme="dark"] .modern-action-item:hover {
+  background: rgba(28, 42, 90, 0.75) !important;
+  border-color: rgba(99, 142, 203, 0.45) !important;
+}
+
+/* Workspace buttons & controls in Dark Mode */
+[data-theme="dark"] .workspace-button {
+  background: rgba(14, 22, 52, 0.85) !important;
+  color: #ffffff !important;
+  border-color: rgba(99, 142, 203, 0.35) !important;
+}
+
+[data-theme="dark"] .workspace-button:hover {
+  background: rgba(99, 142, 203, 0.25) !important;
+  border-color: var(--color-primary-light, #60a5fa) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .workspace-button-primary {
+  background: var(--color-primary, #016BFB) !important;
+  border-color: var(--color-primary, #016BFB) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .workspace-button-primary:hover {
+  background: var(--color-primary-hover, #0058d4) !important;
+}
+
+[data-theme="dark"] .workspace-status {
+  background: rgba(99, 142, 203, 0.22) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(99, 142, 203, 0.35) !important;
+}
+
+[data-theme="dark"] .workspace-status-success {
+  background: rgba(34, 197, 94, 0.22) !important;
+  color: #86efac !important;
+  border: 1px solid rgba(34, 197, 94, 0.4) !important;
+}
+
+[data-theme="dark"] .workspace-status-warning {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fde68a !important;
+  border: 1px solid rgba(245, 158, 11, 0.4) !important;
+}
+
+[data-theme="dark"] .workspace-status-danger {
+  background: rgba(239, 68, 68, 0.22) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.4) !important;
+}
+
+/* ── Status badges in Dark Mode across Company & Admin ───────────────────── */
+[data-theme="dark"] .status-badge.applied { background: rgba(59, 130, 246, 0.22) !important; color: #93c5fd !important; border: 1px solid rgba(59, 130, 246, 0.4) !important; }
+[data-theme="dark"] .status-badge.screening,
+[data-theme="dark"] .status-badge.reviewing { background: rgba(99, 102, 241, 0.22) !important; color: #c7d2fe !important; border: 1px solid rgba(99, 102, 241, 0.4) !important; }
+[data-theme="dark"] .status-badge.shortlisted { background: rgba(192, 38, 211, 0.22) !important; color: #f5d0fe !important; border: 1px solid rgba(192, 38, 211, 0.4) !important; }
+[data-theme="dark"] .status-badge.interview { background: rgba(245, 158, 11, 0.22) !important; color: #fde68a !important; border: 1px solid rgba(245, 158, 11, 0.4) !important; }
+[data-theme="dark"] .status-badge.offer,
+[data-theme="dark"] .status-badge.offered,
+[data-theme="dark"] .status-badge.hired { background: rgba(34, 197, 94, 0.22) !important; color: #86efac !important; border: 1px solid rgba(34, 197, 94, 0.4) !important; }
+[data-theme="dark"] .status-badge.rejected { background: rgba(239, 68, 68, 0.22) !important; color: #fca5a5 !important; border: 1px solid rgba(239, 68, 68, 0.4) !important; }
+
+/* ── User Role Badges in Admin Layout ────────────────────────────────────── */
+[data-theme="dark"] .admin-layout .user-role-badge {
+  background: rgba(99, 142, 203, 0.22) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(99, 142, 203, 0.35) !important;
+}
+
+[data-theme="dark"] .admin-layout .user-role-badge.student,
+[data-theme="dark"] .admin-layout .user-role-badge.candidate {
+  background: rgba(59, 130, 246, 0.22) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(59, 130, 246, 0.4) !important;
+}
+
+[data-theme="dark"] .admin-layout .user-role-badge.company {
+  background: rgba(1, 107, 251, 0.25) !important;
+  color: #93c5fd !important;
+  border: 1px solid rgba(1, 107, 251, 0.45) !important;
+}
+
+[data-theme="dark"] .admin-layout .user-role-badge.admin {
+  background: rgba(168, 85, 247, 0.22) !important;
+  color: #d8b4fe !important;
+  border: 1px solid rgba(168, 85, 247, 0.4) !important;
+}
+
+/* ── Dark Mode Inputs, Selects, and Textareas ────────────────────────────── */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea,
+[data-theme="dark"] .workspace-search,
+[data-theme="dark"] .modern-search-input,
+[data-theme="dark"] .comp-search-input,
+[data-theme="dark"] .modern-range-select,
+[data-theme="dark"] .admin-input,
+[data-theme="dark"] .admin-select,
+[data-theme="dark"] .admin-textarea,
+[data-theme="dark"] .admin-layout .workspace-toolbar select {
+  background-color: rgba(10, 16, 38, 0.88) !important;
+  border: 1px solid rgba(99, 142, 203, 0.3) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] select option,
+[data-theme="dark"] option {
+  background-color: #0b112c !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] .workspace-search:focus,
+[data-theme="dark"] .modern-search-input:focus,
+[data-theme="dark"] .comp-search-input:focus,
+[data-theme="dark"] .admin-input:focus,
+[data-theme="dark"] .admin-select:focus,
+[data-theme="dark"] .admin-textarea:focus {
+  border-color: var(--color-primary, #016BFB) !important;
+  box-shadow: 0 0 0 3px rgba(99, 142, 203, 0.35) !important;
+}
+
+/* ── Dark Mode Table headers and rows with High Specificity Overrides ────── */
+[data-theme="dark"] table thead th,
+[data-theme="dark"] .admin-layout .workspace-table th,
+[data-theme="dark"] .company-shell .workspace-table th,
+[data-theme="dark"] .workspace-table th {
+  background-color: rgba(18, 28, 64, 0.95) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(99, 142, 203, 0.3) !important;
+}
+
+[data-theme="dark"] table tbody tr,
+[data-theme="dark"] .admin-layout .workspace-table tbody tr,
+[data-theme="dark"] .company-shell .workspace-table tbody tr,
+[data-theme="dark"] .workspace-table tbody tr {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(99, 142, 203, 0.2) !important;
+}
+
+[data-theme="dark"] table tbody td,
+[data-theme="dark"] .admin-layout .workspace-table td,
+[data-theme="dark"] .company-shell .workspace-table td,
+[data-theme="dark"] .workspace-table td {
+  color: #ffffff !important;
+  border-top: 1px solid rgba(99, 142, 203, 0.2) !important;
+}
+
+[data-theme="dark"] table tbody tr:hover,
+[data-theme="dark"] .admin-layout .workspace-table tbody tr:hover,
+[data-theme="dark"] .company-shell .workspace-table tbody tr:hover,
+[data-theme="dark"] .workspace-table tbody tr:hover {
+  background-color: rgba(99, 142, 203, 0.16) !important;
+}
+
+[data-theme="dark"] .admin-layout .workspace-table-wrap,
+[data-theme="dark"] .company-shell .workspace-table-wrap,
+[data-theme="dark"] .workspace-table-wrap {
+  background: rgba(13, 21, 48, 0.82) !important;
+  border: 1px solid rgba(99, 142, 203, 0.32) !important;
+}
+
+/* ── Modals & Dialogs ────────────────────────────────────────────────────── */
+[data-theme="dark"] .modal,
+[data-theme="dark"] .modal-overlay,
+[data-theme="dark"] .crud-overlay {
+  background-color: rgba(4, 7, 18, 0.8) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+/* ── Headers & Bars ──────────────────────────────────────────────────────── */
+[data-theme="dark"] .admin-header,
+[data-theme="dark"] .header,
+[data-theme="dark"] .company-header,
+[data-theme="dark"] .company-topbar,
+[data-theme="dark"] .navbar,
+[data-theme="dark"] .admin-mobile-bar,
+[data-theme="dark"] .company-mobile-bar {
+  background: rgba(9, 14, 34, 0.92) !important;
+  backdrop-filter: blur(16px) !important;
+  border-color: rgba(99, 142, 203, 0.28) !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+}
+
+/* ── Tag / Badge items in Dark Mode ──────────────────────────────────────── */
+[data-theme="dark"] .cj-card__tag {
+  background-color: rgba(99, 142, 203, 0.18) !important;
+  border-color: rgba(99, 142, 203, 0.35) !important;
+  color: #c7d9f5 !important;
+}
+
+/* ── Buttons in Dark Mode ────────────────────────────────────────────────── */
+[data-theme="dark"] .cj-btn--outline,
+[data-theme="dark"] .btn--outline {
+  background-color: rgba(14, 22, 50, 0.7) !important;
+  color: #ffffff !important;
+  border-color: var(--color-border) !important;
+}
+
+[data-theme="dark"] .cj-btn--outline:hover,
+[data-theme="dark"] .btn--outline:hover {
+  background-color: rgba(99, 142, 203, 0.25) !important;
+  border-color: var(--color-primary-light) !important;
+}
+
+/* ── Theme View Transition (Circular Clip-Path Reveal) ───────────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Scoped to theme toggle — active only while a theme view transition is in flight */
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration, 400ms);
+}
+
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  clip-path: var(--magicui-theme-vt-clip-from);
+}
+
+/* Prevent per-element CSS transitions from fighting the GPU view-transition snapshot */
+html[data-magicui-theme-vt="active"] *,
+html[data-magicui-theme-vt="active"] *::before,
+html[data-magicui-theme-vt="active"] *::after {
+  transition: none !important;
+}

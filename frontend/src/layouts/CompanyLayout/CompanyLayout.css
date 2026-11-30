@@ -1,0 +1,466 @@
+/* =============================================
+   COMPANY WORKSPACE - Global Styles
+   ============================================= */
+
+.company-shell {
+  min-height: 100vh;
+  display: flex;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+/* --- Main area --- */
+.company-main { 
+  flex: 1; 
+  min-width: 0; 
+  display: flex;
+  flex-direction: column;
+  margin-left: var(--sidebar-width, 72px);
+  transition: margin-left 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 900px) {
+  .company-main {
+    margin-left: 0;
+  }
+}
+
+.company-content { 
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto; 
+  padding: 32px; 
+  box-sizing: border-box;
+}
+
+/* --- Workspace utilities --- */
+.workspace-page { 
+  color: var(--color-text-primary); 
+}
+
+.workspace-heading { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-start; 
+  gap: 20px; 
+  margin-bottom: 24px; 
+}
+
+.workspace-heading h1 { 
+  margin: 0 0 5px; 
+  font-size: 26px; 
+  line-height: 1.2; 
+  font-weight: var(--fw-bold, 700);
+  color: var(--color-text-primary);
+}
+
+.workspace-heading p { 
+  margin: 0; 
+  color: var(--color-text-muted); 
+  font-size: 14px; 
+}
+
+.workspace-card {
+  display: block;
+  padding: 20px 24px;
+  color: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.workspace-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* STAT CARDS */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.stat-val {
+  font-size: 24px;
+  font-weight: var(--fw-bold, 700);
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* DASHBOARD PANELS */
+.dashboard-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  padding: 24px;
+  margin-bottom: 30px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.dashboard-panel h2 {
+  margin: 0 0 20px;
+  font-size: 16px;
+  font-weight: var(--fw-bold, 700);
+  color: var(--color-text-primary);
+}
+
+/* CHART BAR */
+.chart-container {
+  height: 250px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+  padding-left: 30px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 30px;
+  margin-bottom: 20px;
+}
+
+.y-axis {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.grid-lines {
+  position: absolute;
+  left: 30px;
+  right: 0;
+  top: 0;
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.grid-line {
+  height: 1px;
+  background: var(--color-border);
+  width: 100%;
+}
+
+.chart-bar-wrap {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 1;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 60px;
+  border-radius: 2px 2px 0 0;
+}
+
+.chart-label {
+  position: absolute;
+  bottom: -25px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* RECENT APPLICANTS LIST */
+.applicant-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.applicant-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.01);
+}
+
+.applicant-info {
+  font-size: 14px;
+}
+
+.applicant-name {
+  color: var(--color-text-primary);
+  font-weight: var(--fw-medium, 500);
+}
+
+.applicant-title {
+  color: var(--color-text-muted);
+}
+
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.applied { background: #f0f4ff; color: #3b82f6; }
+.status-badge.screening { background: #e0e7ff; color: #4f46e5; }
+.status-badge.shortlisted { background: #fdf4ff; color: #c026d3; }
+.status-badge.interview { background: #fffbeb; color: #d97706; }
+.status-badge.offer { background: #f0fdf4; color: #16a34a; }
+.status-badge.hired { background: #dcfce7; color: #15803d; }
+.status-badge.rejected { background: #fef2f2; color: #ef4444; }
+
+.workspace-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(240px, .8fr);
+  gap: 16px;
+}
+
+.workspace-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.workspace-row:first-of-type {
+  border-top: 0;
+}
+
+.workspace-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.workspace-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 7px 11px;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.workspace-button:hover {
+  background: var(--color-surface-hover);
+}
+
+.workspace-button-primary {
+  color: var(--color-surface);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.workspace-button-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.workspace-button-danger {
+  color: var(--color-danger);
+  border-color: var(--color-danger-border);
+}
+
+.workspace-button-danger:hover {
+  background: var(--color-danger-bg);
+}
+
+.workspace-status {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+}
+
+.workspace-status-success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.workspace-status-warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.workspace-status-danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.workspace-empty {
+  padding: 25px 14px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.workspace-search {
+  width: min(360px, 100%);
+  min-height: 38px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.workspace-search:focus {
+  border-color: var(--color-focus-ring);
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.company-shell .workspace-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.company-shell .workspace-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.company-shell .workspace-table-wrap .workspace-table {
+  min-width: 690px;
+}
+
+.company-shell .workspace-table th {
+  padding: 12px;
+  color: var(--color-text-muted);
+  background: var(--color-surface-hover);
+  text-align: left;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.company-shell .workspace-table td {
+  padding: 12px;
+  border-top: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.company-shell .workspace-table-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.company-shell .workspace-table button {
+  padding: 5px 8px;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.company-shell .workspace-table button:hover {
+  background: var(--color-surface-hover);
+}
+
+/* ── Dark Mode Scoped Overrides for Company Layout ─────────────────────────── */
+[data-theme="dark"] .company-shell {
+  background: var(--color-bg-primary, #060a19);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .company-shell .workspace-panel,
+[data-theme="dark"] .company-shell .workspace-card,
+[data-theme="dark"] .company-shell .workspace-stat {
+  background: rgba(13, 21, 48, 0.82) !important;
+  border-color: rgba(99, 142, 203, 0.32) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .company-shell .applicant-row {
+  background: rgba(16, 26, 60, 0.78) !important;
+  border: 1px solid rgba(99, 142, 203, 0.25) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .company-shell .applicant-row:hover {
+  background: rgba(24, 38, 86, 0.92) !important;
+  border-color: rgba(99, 142, 203, 0.5) !important;
+}
+
+[data-theme="dark"] .company-shell .workspace-table th {
+  background: rgba(18, 28, 64, 0.95) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(99, 142, 203, 0.3) !important;
+}
+
+[data-theme="dark"] .company-shell .workspace-table td {
+  color: #ffffff !important;
+  border-top: 1px solid rgba(99, 142, 203, 0.2) !important;
+}
+
+[data-theme="dark"] .company-shell .workspace-table tbody tr:hover {
+  background-color: rgba(99, 142, 203, 0.16) !important;
+}
+
+[data-theme="dark"] .company-shell .workspace-table-wrap {
+  background: rgba(13, 21, 48, 0.82) !important;
+  border: 1px solid rgba(99, 142, 203, 0.32) !important;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-theme="dark"] .company-shell .grid-line {
+  background: rgba(99, 142, 203, 0.2) !important;
+}
+
+[data-theme="dark"] .company-shell .chart-label {
+  color: #f1f5f9 !important;
+}
+
+
+
